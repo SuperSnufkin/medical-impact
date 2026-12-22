@@ -7,7 +7,7 @@
 <meta name="description" content="Medical Impact lleva atención médica gratuita a comunidades en abandono o emergencia.">
 <meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200..900&display=swap">
-<link rel="stylesheet" href="css/estilo.css?v=2">
+<link rel="stylesheet" href="css/estilo.css?v=3">
 </head>
 <body>
 <a class="saltar" href="#contenido">Ir al contenido</a>
@@ -80,11 +80,13 @@
   <div class="ancho">
     <p id="leyenda" aria-live="polite"><strong>24,587</strong> personas beneficiadas de manera directa en México durante 2025</p>
     <div class="opciones" role="group" aria-label="Elegir resultado">
-      <button data-r="0" aria-pressed="true">México 2025</button><button data-r="1" aria-pressed="false">México 2022</button><button data-r="2" aria-pressed="false">Sierra Leona 2023</button><button data-r="3" aria-pressed="false">Sierra Leona 2024 a 2025</button>
+      <button data-r="0" aria-pressed="true">México 2025</button><button data-r="1" aria-pressed="false">México 2024</button><button data-r="2" aria-pressed="false">México 2023</button><button data-r="3" aria-pressed="false">Sierra Leona 2024 a 2025</button>
     </div>
+    <h3 class="anio">En México, solo en 2025</h3>
+    <ul class="hechos"><li><b data-n="49464">49,464</b><span>servicios de salud gratuitos</span></li><li><b data-n="78">78</b><span>brigadas multidisciplinarias</span></li><li><b data-n="17">17</b><span>brigadas de atención a desastres</span></li><li><b data-n="97">97</b><span>alianzas institucionales</span></li></ul>
     <div class="desglose">
-      <div><h3>Lo que hicimos en 2022</h3><p>Informes completos, para que sepas a dónde llega tu apoyo.</p>
-        <p class="informes"><a class="enlace" href="https://supersnufkin.codeberg.page/medical-impact/assets/informes/informe-2025.pdf">Informe 2025</a><a class="enlace" href="https://supersnufkin.codeberg.page/medical-impact/assets/informes/informe-2022.pdf">Informe 2022</a><a class="enlace" href="https://supersnufkin.codeberg.page/medical-impact/assets/informes/informe-2021.pdf">Informe 2021</a><a class="enlace" href="https://medical-impact.org/informes-anuales-sierra-leona/">Sierra Leona</a><a class="enlace" href="https://medical-impact.org/colombia/informes/">Colombia</a></p></div>
+      <div><h3>Qué hicimos</h3><p>Informes completos, para que sepas a dónde llega tu apoyo.</p>
+        <p class="informes"><a class="enlace" href="https://medical-impact.org/wp-content/uploads/2026/04/Informe-anual-de-resultados-2025_compressed.pdf" aria-label="Informe anual 2025">2025</a><a class="enlace" href="https://medical-impact.org/wp-content/uploads/2025/03/Informe-anual-de-resultados-2024-_-Medical-IMPACT_compressed.pdf" aria-label="Informe anual 2024">2024</a><a class="enlace" href="https://medical-impact.org/wp-content/uploads/2024/04/Informe-anual-de-resultados-2023-Medical-IMPACT.pdf" aria-label="Informe anual 2023">2023</a><a class="enlace" href="https://medical-impact.org/wp-content/uploads/2024/01/Medical-Impact-Resultados-2022_compressed.pdf" aria-label="Informe anual 2022">2022</a><a class="enlace" href="https://medical-impact.org/wp-content/uploads/2023/12/RESULTADOS-2021-1.pdf" aria-label="Informe anual 2021">2021</a><a class="enlace" href="https://medical-impact.org/wp-content/uploads/2023/12/MEDIMP_Resultados-2020-esp.pdf" aria-label="Informe anual 2020">2020</a><a class="enlace" href="https://medical-impact.org/wp-content/uploads/2023/12/4_MEDIMP_MEMORIA-Y-BALANCE-2019.pdf" aria-label="Informe anual 2019">2019</a><a class="enlace" href="https://medical-impact.org/informes-anuales-sierra-leona/">Sierra Leona</a><a class="enlace" href="https://medical-impact.org/colombia/informes/">Colombia</a></p></div>
       <ul id="barras"></ul>
     </div>
   </div>
@@ -94,10 +96,11 @@
   <div class="cabeza"><h2>Hasta donde <b>haga falta</b></h2>
     <div class="opciones" role="group" aria-label="Elegir mapa"><button data-m="mx" aria-pressed="true">México</button><button data-m="mundo" aria-pressed="false">El mundo</button></div></div>
   <div class="mapas">
-    <svg id="mx" viewBox="0 0 1200 800" role="img" aria-label="Diez estados de México donde hemos llevado brigadas"></svg>
+    <svg id="mx" viewBox="0 0 1200 800" role="img" aria-label="Diecinueve estados de México donde hemos trabajado entre 2017 y 2025"></svg>
     <svg id="mundo" viewBox="40 130 1120 440" role="img" aria-label="Países donde hemos trabajado" class="oculto"></svg>
   </div>
   <ul id="lugares"></ul>
+  <p class="nota abogacia">Entre 2017 y 2025 trabajamos en 19 estados de México y llevamos brigadas a otros seis países. También hacemos abogacía en salud ante la ONU en Nueva York y en Portugal, Paraguay, Costa Rica, Colombia, Brasil, China, Suiza, Panamá, Alemania y Australia.</p>
 </section>
 
 <section id="equipo">
@@ -204,6 +207,7 @@
       <label for="monto">Desliza para elegir tu aportación</label>
       <input id="monto" type="range" min="30" max="1000" step="10" value="30">
       <a class="boton claro" href="https://medical-impact.org/donar/">Donar cada mes</a>
+      <p>El 96% de las donaciones se usa directamente en campo: brigadas médicas, campañas de prevención y otras intervenciones.</p>
       <p>Recibes reportes por correo y cancelas cuando quieras. También aceptamos donativos únicos, transferencias, medicamentos y equipo.</p>
     </div>
   </div>
@@ -222,17 +226,17 @@
   <div><h2>Hablemos</h2><a class="grande" href="mailto:contact@medical-impact.org">contact@medical-impact.org</a><a class="grande" href="tel:5518033366">55 1803 3366</a></div>
   <div><p>Alfonso Caso 151, Ermita, Benito Juárez, 03590 Ciudad de México</p>
     <p class="redes"><a href="https://www.instagram.com/medical.impact/">Instagram</a><a href="https://www.facebook.com/Medical.Impact/">Facebook</a><a href="https://www.linkedin.com/company/medical-impact/">LinkedIn</a><a href="https://x.com/Medical_Impact_">X</a><a href="https://www.tiktok.com/@medicalimpact">TikTok</a><a href="https://www.youtube.com/channel/UCz35jR8kgwA0PeNvWn1njeQ">YouTube</a></p>
-    <img src="img/logo-rojo.png" alt="Medical Impact" width="1078" height="173"><p>© 2026 Medical Impact. Fotografía: Israel G. Bistrain y equipo.</p></div>
+    <img src="img/logo-rojo.png" alt="Medical Impact" width="1078" height="173"><p>© 2026 Medical Impact. Fotografía: Israel G. Bistrain y equipo. <a href="https://medical-impact.org/blog/">Blog</a>, <a href="https://medical-impact.org/politica-privacidad/">Política de privacidad</a></p></div>
 </footer>
 
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
-<script src="js/mapa.js?v=2"></script>
-<script src="js/puntos.js?v=2"></script>
-<script src="js/equipo.js?v=2"></script>
-<script src="js/app.js?v=2"></script>
-<script src="js/empresas.js?v=2"></script>
-<script src="js/historias.js?v=2"></script>
+<script src="js/mapa.js?v=3"></script>
+<script src="js/puntos.js?v=3"></script>
+<script src="js/equipo.js?v=3"></script>
+<script src="js/app.js?v=3"></script>
+<script src="js/empresas.js?v=3"></script>
+<script src="js/historias.js?v=3"></script>
 </body>
 </html>

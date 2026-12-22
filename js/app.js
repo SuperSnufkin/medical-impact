@@ -19,14 +19,14 @@
   pan.forEach((p) => { p.onclick = () => abre(p); p.onfocus = () => abre(p); p.onpointerenter = (e) => e.pointerType === 'mouse' && abre(p); });
 
   /* resultados */
-  const RES = [[24587, 'personas beneficiadas de manera directa en México durante 2025', 'una persona'], [38243, 'atenciones en México durante 2022', 'una atención'], [60000, 'personas atendidas en Sierra Leona durante 2023, con 100,000 atenciones', 'una persona'], [21700, 'beneficiarios, y más, en Sierra Leona entre 2024 y 2025', 'una persona']];
+  const RES = [[24587, 'personas beneficiadas de manera directa en México durante 2025', 'una persona'], [17119, 'personas beneficiadas de manera directa en México durante 2024', 'una persona'], [30457, 'personas beneficiadas de manera directa en México durante 2023', 'una persona'], [21700, 'beneficiarios, y más, en Sierra Leona entre 2024 y 2025', 'una persona']];
   $$('[data-r]').forEach((b) => (b.onclick = () => { const [n, t, u] = RES[b.dataset.r]; $$('[data-r]').forEach((c) => c.setAttribute('aria-pressed', c === b)); Puntos.ir(n); const l = $('#leyenda'); l.innerHTML = '<strong></strong> '; l.firstChild.textContent = num(n); l.append(t); $('#unidad').textContent = u; $('#puntos').setAttribute('aria-label', num(n) + ' puntos rojos forman la cifra'); }));
-  const BAR = [['Personas desparasitadas', 15695], ['Consultas multidisciplinarias', 10383], ['Medicamentos entregados', 8771], ['Pruebas rápidas de VIH', 2639], ['Educación y arte', 2358], ['Vacunas', 1398], ['Implantes', 539]];
-  $('#barras').innerHTML = BAR.map(([t, n]) => `<li><span>${t}</span><div><i style="width:${(n / 15695) * 78}%"></i><b data-n="${n}">${num(n)}</b></div></li>`).join('');
+  const BAR = [['Personas desparasitadas', 20644], ['Medicamentos y vitaminas', 15226], ['Dosis de vacunas', 14610], ['Auxiliares diagnósticos', 10024], ['Consultas multidisciplinarias', 8675], ['Pruebas rápidas de ITS', 5450]];
+  $('#barras').innerHTML = BAR.map(([t, n]) => `<li><span>${t}</span><div><i style="width:${(n / 20644) * 78}%"></i><b data-n="${n}">${num(n)}</b></div></li>`).join('');
 
   /* mapas */
   const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p.append(e); return e; };
-  const EST = ['Ciudad de México', 'Estado de México', 'Morelos', 'Guerrero', 'Puebla', 'Veracruz', 'Oaxaca', 'Chiapas', 'Yucatán', 'Quintana Roo'];
+  const EST = ["Ciudad de México", "Estado de México", "Morelos", "Guerrero", "Puebla", "Tlaxcala", "Hidalgo", "Querétaro", "Guanajuato", "Veracruz", "Oaxaca", "Chiapas", "Yucatán", "Quintana Roo", "Jalisco", "San Luis Potosí", "Zacatecas", "Tamaulipas", "Coahuila"];
   const PAI = [['Colombia', 372, 398, 322, 330], ['Guatemala', 281, 357, 262, 330], ['Cuba', 344, 317, 288, 290], ['Haití', 384, 336, 310, 270], ['Sierra Leona', 728, 398, 490, 190], ['Kenia', 1018, 446, 660, 90], ['Nueva York, ONU', 376, 190, 290, 210]];
   const mx = $('#mx'), mu = $('#mundo'), M = window.MAPA, lug = $('#lugares');
   el('path', { d: M.otros }, mx); const est = EST.map((n, i) => el('path', { d: M.e[i], class: 'si' }, mx)), tx = el('text', { 'text-anchor': 'middle', 'font-size': 34 }, mx);
@@ -34,10 +34,10 @@
   const letra = () => { const w = mx.clientWidth || 1200; tx.setAttribute('font-size', Math.max(34, 18 * 1200 / w)); tw.setAttribute('font-size', Math.max(26, 17 * 1120 / w)); }; letra(); addEventListener('resize', letra);
   let modo = 'mx', turno = 0, tocado = false;
   const marca = (i) => { const l = modo === 'mx' ? est : arc; l.forEach((e, j) => e.classList.toggle('on', j === i)); $$('button', lug).forEach((e, j) => e.classList.toggle('on', j === i)); if (modo === 'mx') { const c = M.c[i]; tx.textContent = EST[i]; tx.setAttribute('x', Math.min(1040, c[0])); tx.setAttribute('y', c[1] - 40); } else { tw.textContent = PAI[i][0]; tw.setAttribute('x', PAI[i][1]); tw.setAttribute('y', PAI[i][2] + (i === 6 ? -18 : 36)); } };
-  const llenar = () => { lug.innerHTML = (modo === 'mx' ? EST : PAI.map((p) => p[0])).map((n) => `<li><button>${n}</button></li>`).join(''); $$('button', lug).forEach((b, i) => { b.onclick = b.onpointerenter = b.onfocus = () => { tocado = true; marca(i); }; }); turno = 0; marca(0); };
+  const llenar = () => { lug.classList.toggle('dos', modo === 'mx'); lug.innerHTML = (modo === 'mx' ? EST : PAI.map((p) => p[0])).map((n) => `<li><button>${n}</button></li>`).join(''); $$('button', lug).forEach((b, i) => { b.onclick = b.onpointerenter = b.onfocus = () => { tocado = true; marca(i); }; }); turno = 0; marca(0); };
   est.forEach((e, i) => { e.onpointerenter = e.onclick = () => { tocado = true; marca(i); }; }); llenar();
   $$('[data-m]').forEach((b) => (b.onclick = () => { modo = b.dataset.m; tocado = false; $$('[data-m]').forEach((c) => c.setAttribute('aria-pressed', c === b)); mx.classList.toggle('oculto', modo !== 'mx'); mu.classList.toggle('oculto', modo === 'mx'); llenar(); if (mov && modo !== 'mx') { gsap.fromTo(arc, { strokeDasharray: '1 1', strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.5, stagger: 0.12, ease: 'power2.inOut', onComplete: () => arc.forEach((a) => (a.style.strokeDasharray = 'none')) }); gsap.fromTo(fin, { scale: 0, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.5, stagger: 0.12, delay: 1, ease: 'back.out(3)' }); } }));
-  if (mov) { let ve = false; new IntersectionObserver((e) => (ve = e[0].isIntersecting), { threshold: 0.4 }).observe($('.mapas')); setInterval(() => { if (ve && !tocado && !document.hidden) { turno = (turno + 1) % (modo === 'mx' ? 10 : 7); marca(turno); } }, 1500); }
+  if (mov) { let ve = false; new IntersectionObserver((e) => (ve = e[0].isIntersecting), { threshold: 0.4 }).observe($('.mapas')); setInterval(() => { if (ve && !tocado && !document.hidden) { turno = (turno + 1) % (modo === 'mx' ? EST : PAI).length; marca(turno); } }, 1500); }
 
   /* testimonios */
   const VOZ = [['Con Medical Impact he logrado muchísimo en mi vida laboral y como persona, como humano.', 'Litsy Montes de Oca, nutrióloga voluntaria'], ['Tengo la convicción nuevamente que tiene sentido trabajar en la psicología.', 'Valeria Tascón, psicóloga voluntaria'], ['Es una buena experiencia para conocer gente, hay tantas cosas que hacen aquí, son increíbles.', 'Bruce Taylor, médico'], ['Estoy feliz de poder participar con Medical Impact y conocer toda la labor que hacen.', 'Irma Yolanda Kukamal, participante en brigada']];
@@ -80,6 +80,7 @@
     $$('.historia h2,#servicios h2,#resultados h2,#alcance h2,#equipo h2,#unete h2,#empresas h2,.como,.desglose h3,footer h2').forEach((h) => gsap.from(h, { y: 60, opacity: 0, duration: 1.2, ease: 'power4.out', scrollTrigger: { trigger: h, start: 'top 88%' } }));
     gsap.from('#donar .ln>*', { yPercent: 115, duration: 1.3, stagger: 0.12, ease: 'power4.out', scrollTrigger: { trigger: '#donar', start: 'top 65%' } });
     gsap.from('#barras i', { scaleX: 0, duration: 1.4, stagger: 0.09, ease: 'power4.out', scrollTrigger: { trigger: '#barras', start: 'top 82%' } });
+    $$('.hechos b').forEach((b) => { const o = { n: 0 }; gsap.to(o, { n: +b.dataset.n, duration: 1.8, ease: 'power3.out', scrollTrigger: { trigger: '.hechos', start: 'top 85%' }, onUpdate: () => (b.textContent = num(Math.round(o.n))) }); });
     $$('#barras b').forEach((b, i) => { const o = { n: 0 }; gsap.to(o, { n: +b.dataset.n, duration: 1.6, delay: i * 0.09, ease: 'power3.out', scrollTrigger: { trigger: '#barras', start: 'top 82%' }, onUpdate: () => (b.textContent = num(Math.round(o.n))) }); });
     /* un día de brigada: el sol cruza el cielo y cada foto se abre desde él */
     const jo = $('#jornada'), sol = $('.cielo i'), ci = $('.cielo'), es = $('.escena'), fo = $$('#jornada li img'), te = $$('#jornada li div'), arco = $('.cielo path'); jo.classList.add('viva');

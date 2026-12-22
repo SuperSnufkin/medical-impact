@@ -154,7 +154,7 @@ const EQUIPO = {
   const pintar = () => { bot.setAttribute('aria-pressed', auto); bot.lastChild.textContent = auto ? 'Pausar recorrido' : 'Ver recorrido'; };
   function parar() { if (!auto) return; auto = false; vuelta++; clearTimeout(reloj); window.gsap && gsap.killTweensOf(dedo); dedo.style.opacity = 0; N.forEach((n) => n.b.classList.remove('toque')); pintar(); }
   bot.onclick = () => { if (auto) parar(); else { auto = true; pintar(); ficha.hidden = true; acomodar('raiz'); recorrer(); } };
-  function medir() { W = caja.clientWidth; H = caja.clientHeight; movil = W < 760; if (!activo) N.forEach((n) => { n.x = W / 2; n.y = H / 2; }); acomodar(foco); }
+  function medir() { W = caja.clientWidth; H = caja.clientHeight; movil = W < 900; if (!activo) N.forEach((n) => { n.x = W / 2; n.y = H / 2; }); acomodar(foco); }
   let ancho = 0; new ResizeObserver(() => { if (caja.clientWidth !== ancho) { ancho = caja.clientWidth; medir(); if (activo) N.forEach((n) => (n.desde = 0)); } }).observe(caja);
   new IntersectionObserver((e) => {
     dentro = e[0].isIntersecting;
