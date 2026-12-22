@@ -97,28 +97,7 @@
   }
   pinta(false);
 
-  /* blog: en WordPress llegan las entradas más recientes; fuera de él se usa esta lista */
-  const N = window.MI_BLOG && window.MI_BLOG.length ? window.MI_BLOG : [
-    { t: 'Salud mental en estudiantes de medicina en México: acciones de apoyo desde Medical Impact', f: '18 de octubre de 2025', u: 'salud-mental-en-estudiantes-de-medicina-en-mexico-acciones-de-apoyo-desde-medical-impact/', i: 'estudiantes', r: 'La carrera exige mucho. Qué dicen los estudios sobre la ansiedad y la depresión de quienes la cursan, y cómo podemos acompañarles.' },
-    { t: 'Adultos mayores indígenas: retos y necesidades en salud', f: '18 de octubre de 2025', u: 'adultos-mayores-indigenas-retos-y-necesidades-en-salud/', i: 'mayores' },
-    { t: 'Detecta y previene el paludismo: lo que debes saber sobre esta enfermedad causada por mosquitos', f: '15 de abril de 2025', u: 'detecta-y-previene-el-paludismo-lo-que-debes-saber-sobre-esta-enfermedad-causada-por-mosquitos/', i: 'paludismo' },
-    { t: 'Salud para todos: una promesa aún incumplida', f: '11 de abril de 2025', u: 'salud-para-todos-una-promesa-aun-incumplida/' },
-    { t: 'Entendiendo las enfermedades congénitas: qué son y cómo se diagnostican desde el nacimiento', f: '17 de marzo de 2025', u: 'entendiendo-las-enfermedades-congenitas-que-son-y-como-se-diagnostican-desde-el-nacimiento/' },
-    { t: 'La larga lucha de las mujeres por la igualdad de oportunidades cada 8 de marzo', f: '8 de marzo de 2025', u: '8-de-marzo-dia-de-la-mujer/' },
-    { t: 'Enfermedades tropicales desatendidas: el esfuerzo global para erradicarlas', f: '3 de marzo de 2025', u: 'enfermedades-tropicales-desatendidas-el-esfuerzo-global-para-erradicar-las-etd/' },
-    { t: 'En la lucha contra el cáncer, la atención centrada en la persona es la respuesta', f: '24 de febrero de 2025', u: 'en-la-lucha-contra-el-cancer-la-atencion-centrada-en-la-persona-es-la-respuesta/' },
-    { t: 'Un mundo preparado es un mundo prevenido para el control de epidemias', f: '7 de febrero de 2025', u: 'un-mundo-preparado-clave-para-la-prevencion-y-control-de-epidemias/' },
-  ].map((n) => ({ ...n, u: W + n.u, i: n.i ? B + 'img/blog/' + n.i + '.jpg' : '' }));
-  const nodo = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; };
-  const caja = $('#entradas'), resto = $('#masnotas');
-  N.forEach((n, i) => {
-    const a = nodo('a', i < 3 ? 'nota-b' : ''); a.href = n.u;
-    if (i < 3) { const m = nodo('span', 'mini'); if (n.i) { const g = nodo('img'); g.src = n.i; g.alt = ''; g.loading = 'lazy'; m.append(g); } a.append(m, nodo('em', '', n.f), nodo('strong', '', n.t)); if (i === 0 && n.r) a.append(nodo('span', 'resumen', n.r)); caja.append(a); }
-    else { const l = nodo('li'); a.append(nodo('em', '', n.f), nodo('strong', '', n.t)); l.append(a); resto.append(l); }
-  });
-
   if (mov) {
     gsap.from('#estante li', { yPercent: 22, rotate: 3, opacity: 0, duration: 1.1, stagger: 0.08, ease: 'power4.out', clearProps: 'all', scrollTrigger: { trigger: '#estante', start: 'top 82%' } });
-    gsap.from('#entradas .mini', { clipPath: 'inset(100% 0 0 0)', duration: 1.3, stagger: 0.12, ease: 'power4.inOut', clearProps: 'clipPath', scrollTrigger: { trigger: '#entradas', start: 'top 80%' } });
   }
 }

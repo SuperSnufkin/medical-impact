@@ -7,7 +7,7 @@
 <meta name="description" content="Medical Impact lleva atención médica gratuita a comunidades en abandono o emergencia.">
 <meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200..900&display=swap">
-<link rel="stylesheet" href="css/estilo.css?v=4">
+<link rel="stylesheet" href="css/estilo.css?v=5">
 </head>
 <body>
 <a class="saltar" href="#contenido">Ir al contenido</a>
@@ -210,9 +210,17 @@
 </section>
 
 <section id="blog" class="ancho">
-  <div class="cabeza"><h2>Ideas para <b>cuidar mejor</b></h2><a class="enlace" href="https://medical-impact.org/blog/">Ir al blog</a></div>
+  <div class="cabeza"><h2>Ideas para <b>cuidar mejor</b></h2><a class="enlace" href="#newsletter">Recibir las notas por correo</a></div>
   <div id="entradas"></div>
   <ul id="masnotas"></ul>
+  <button id="otras" class="enlace" hidden>Cargar más notas</button>
+  <form id="newsletter" novalidate>
+    <h3>Suscríbete a <b>nuestro newsletter</b></h3>
+    <div><label for="nlcorreo">Tu correo electrónico</label>
+      <div class="envio"><input id="nlcorreo" type="email" name="EMAIL" autocomplete="email" required placeholder="nombre@correo.com"><button class="boton">Suscribirme</button></div>
+      <p id="nlaviso" role="status"></p>
+      <p class="nota">Historias de brigada, notas de salud y resultados. Consulta la <a href="https://medical-impact.org/politica-privacidad/">política de privacidad</a>.</p></div>
+  </form>
 </section>
 
 <section id="inspira"><img src="img/manos.jpg" alt="Una brigadista y un grupo de niñas y niños levantan las manos en una actividad de educación en salud" width="1266" height="812" loading="lazy"></section>
@@ -239,24 +247,31 @@
 </div></section>
 </main>
 
+<dialog id="lector" aria-labelledby="ltitulo" data-lenis-prevent>
+  <div class="ltop"><span></span><button aria-label="Cerrar la nota">&times;</button></div>
+  <article><p class="lfecha"></p><h2 id="ltitulo"></h2><img class="lfoto" alt=""><div class="ltexto" aria-live="polite"></div>
+    <div class="lpie"><button class="lant">Nota anterior</button><button class="lsig">Nota siguiente</button><a class="boton" href="#newsletter">Suscribirme al newsletter</a></div></article>
+</dialog>
+
 <dialog id="visor" aria-label="Reproductor de video"><div class="marcov"><img alt=""><div class="cuadro"></div><p class="sin" hidden>El video se reproduce aquí mismo en el sitio en línea. En esta vista previa, ábrelo en YouTube.</p></div><div class="barra"><strong></strong><a class="enlace" target="_blank" rel="noopener">Abrir en YouTube</a><button aria-label="Cerrar video">&times;</button></div></dialog>
 
 <footer id="contacto" class="ancho">
   <div><h2>Hablemos</h2><a class="grande" href="mailto:contact@medical-impact.org">contact@medical-impact.org</a><a class="grande" href="tel:5518033366">55 1803 3366</a></div>
   <div><p>Alfonso Caso 151, Ermita, Benito Juárez, 03590 Ciudad de México</p>
     <p class="redes"><a href="https://www.instagram.com/medical.impact/">Instagram</a><a href="https://www.facebook.com/Medical.Impact/">Facebook</a><a href="https://www.linkedin.com/company/medical-impact/">LinkedIn</a><a href="https://x.com/Medical_Impact_">X</a><a href="https://www.tiktok.com/@medicalimpact">TikTok</a><a href="https://www.youtube.com/channel/UCz35jR8kgwA0PeNvWn1njeQ">YouTube</a></p>
-    <img src="img/logo-rojo.png" alt="Medical Impact" width="1078" height="173"><p>© 2026 Medical Impact. Fotografía: Israel G. Bistrain y equipo. <a href="https://medical-impact.org/blog/">Blog</a>, <a href="https://medical-impact.org/politica-privacidad/">Política de privacidad</a></p></div>
+    <img src="img/logo-rojo.png" alt="Medical Impact" width="1078" height="173"><p>© 2026 Medical Impact. Fotografía: Israel G. Bistrain y equipo. <a href="#blog">Blog</a>, <a href="#newsletter">Newsletter</a>, <a href="https://medical-impact.org/politica-privacidad/">Política de privacidad</a></p></div>
 </footer>
 
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
-<script src="js/mapa.js?v=4"></script>
-<script src="js/puntos.js?v=4"></script>
-<script src="js/equipo.js?v=4"></script>
-<script src="js/app.js?v=4"></script>
-<script src="js/empresas.js?v=4"></script>
-<script src="js/historias.js?v=4"></script>
-<script src="js/archivo.js?v=4"></script>
+<script src="js/mapa.js?v=5"></script>
+<script src="js/puntos.js?v=5"></script>
+<script src="js/equipo.js?v=5"></script>
+<script src="js/app.js?v=5"></script>
+<script src="js/empresas.js?v=5"></script>
+<script src="js/historias.js?v=5"></script>
+<script src="js/archivo.js?v=5"></script>
+<script src="js/blog.js?v=5"></script>
 </body>
 </html>
