@@ -70,8 +70,10 @@
     gsap.set(v, { clipPath: 'inset(0% 12% 0% 12%)' });
     gsap.fromTo(vi, { scale: 1.22 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: v, start: 'top bottom', end: 'bottom top', scrub: true } });
     gsap.from(vp, { y: 90, opacity: 0, ease: 'none', scrollTrigger: { trigger: v, start: 'top 45%', end: 'top 5%', scrub: true } });
-    const mf = $('.manifiesto'); mf.innerHTML = mf.textContent.split(' ').map((w) => `<span>${w}</span>`).join(' ');
-    gsap.fromTo(mf.children, { color: '#d9dce0' }, { color: '#2b3139', stagger: 0.1, ease: 'none', scrollTrigger: { trigger: mf, start: 'top 78%', end: 'bottom 45%', scrub: true } });
+    const mf = $('.manifiesto'); mf.innerHTML = [...mf.childNodes].map((n) => n.nodeType === 3 ? n.textContent.trim().split(' ').map((w) => `<span>${w}</span>`).join(' ') : n.outerHTML).join(' ');
+    $$('.foto', mf).forEach((f) => gsap.from(f, { width: 0, ease: 'none', scrollTrigger: { trigger: mf, start: () => `top+=${f.offsetTop - mf.offsetTop} 88%`, end: '+=260', scrub: true } }));
+    $$('.lado').forEach((f) => { gsap.from(f, { clipPath: f.closest('#unete') ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)', duration: 1.4, ease: 'power4.inOut', scrollTrigger: { trigger: f, start: 'top 80%' } }); gsap.fromTo($('img', f), { yPercent: 0 }, { yPercent: -10, ease: 'none', scrollTrigger: { trigger: f, start: 'top bottom', end: 'bottom top', scrub: true } }); });
+    gsap.fromTo($$('span', mf), { color: '#d9dce0' }, { color: '#2b3139', stagger: 0.1, ease: 'none', scrollTrigger: { trigger: mf, start: 'top 78%', end: 'bottom 45%', scrub: true } });
     for (const [s, d] of [['.marco img', -13], ['#inspira img', -15], ['#voces figure img', -10]]) gsap.fromTo(s, { yPercent: 0 }, { yPercent: d, ease: 'none', scrollTrigger: { trigger: $(s).parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
     gsap.from('.marco', { clipPath: 'inset(0 100% 0 0)', duration: 1.5, ease: 'power4.inOut', scrollTrigger: { trigger: '.marco', start: 'top 75%' } });
     gsap.from('.panel', { clipPath: 'inset(100% 0 0 0)', duration: 1.3, stagger: 0.12, ease: 'power4.inOut', scrollTrigger: { trigger: '.paneles', start: 'top 75%' } });
