@@ -21,12 +21,16 @@
   /* lectura desde WordPress */
   const texto = (h) => (new DOMParser().parseFromString(h || '', 'text/html').body.textContent || '').trim();
   const fecha = (d) => { const [a, m, x] = d.slice(0, 10).split('-').map(Number); return new Date(a, m - 1, x).toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' }); };
+  /* si la primera dirección tarda más de 2.5 s, se consulta también la segunda; después se usa la que respondió */
+  let buena = '';
   async function pedir(q) {
-    for (const b of API) {
-      const c = new AbortController(), t = setTimeout(() => c.abort(), 9000);
-      try { const r = await fetch(b + 'posts' + (b.includes('?') ? '&' : '?') + q, { signal: c.signal, credentials: 'omit' }); if (r.ok) { const j = await r.json(); return { j, host: new URL(b).origin }; } if (r.status === 400) return { j: [], host: '' }; } catch (e) { /* se intenta con la siguiente dirección */ } finally { clearTimeout(t); }
-    }
-    return null;
+    const una = async (b, espera) => {
+      if (espera) await new Promise((r) => setTimeout(r, espera));
+      const c = new AbortController(), t = setTimeout(() => c.abort(), 12000);
+      try { const r = await fetch(b + 'posts' + (b.includes('?') ? '&' : '?') + q, { signal: c.signal, credentials: 'omit' }); if (r.status === 400) return { j: [], host: new URL(b).origin }; if (!r.ok) throw 0; const j = await r.json(); buena = b; return { j, host: new URL(b).origin }; } finally { clearTimeout(t); }
+    };
+    const orden = buena ? [buena, ...API.filter((b) => b !== buena)] : API;
+    try { return await Promise.any(orden.map((b, i) => una(b, i * 2500))); } catch (e) { return null; }
   }
   const CAMPOS = '&_embed=wp:featuredmedia&_fields=date,slug,link,title,excerpt,_links.wp:featuredmedia,_embedded.wp:featuredmedia';
   const armar = ({ j, host }) => j.map((p) => {
